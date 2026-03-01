@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTUARPA | Medical Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Prompt', sans-serif; background-color: #f1f5f9; color: #1e293b; }
+        
+        /* สไตล์สำหรับการแสดงผลหน้า A4 */
+        .a4-container {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 20px auto;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+            padding: 15mm;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ตกแต่งแถบสีหัวกระดาษ */
+        .header-bar-blue { width: 100%; height: 12px; background: #003399; position: absolute; top: 0; left: 0; }
+        .header-bar-gold { width: 100%; height: 4px; background: #fbbf24; position: absolute; top: 12px; left: 0; }
+
+        /* สไตล์ตอนพิมพ์ (Print) */
+        @media print {
+            body { background: none; padding: 0; }
+            aside { display: none; }
+            .a4-container { margin: 0; box-shadow: none; width: 100%; page-break-after: always; }
+            .no-print { display: none; }
+        }
+
+        .active-nav { background: #003399 !important; color: white !important; font-weight: bold; transform: translateX(10px); }
+        .nav-item { transition: all 0.3s ease; }
+        
+        /* ตกแต่งกรอบรูป */
+        .img-frame { border: 8px solid white; border-bottom: 30px solid white; box-shadow: 0 10px 20px rgba(0,0,0,0.1); transform: rotate(-1deg); }
+    </style>
+</head>
+<body class="flex flex-col lg:flex-row min-h-screen">
+
+    <aside class="w-full lg:w-80 bg-[#003399] text-white p-6 sticky top-0 lg:h-screen z-50 overflow-y-auto no-print">
+        <div class="mb-8 text-center lg:text-left">
+            <h1 class="text-3xl font-bold tracking-tighter text-yellow-400">INTUARPA</h1>
+            <p class="text-[10px] opacity-60 tracking-[0.2em] uppercase">Medical Portfolio 2028</p>
+        </div>
+
+        <nav class="space-y-1" id="nav-list">
+            <button onclick="showPage(1)" class="nav-item active-nav w-full flex items-center gap-3 p-3 rounded-lg hover:bg-white/10" data-page="1">
+                <i data-lucide="layout" size="18"></i> <span>หน้าปก (Cover)</span>
+            </button>
+            <button onclick="showPage(2)" class="nav-item w-full flex items-center gap-3 p-3 rounded-lg hover:bg-white/10" data-page="2">
+                <i data-lucide="user" size="18"></i> <span>ประวัติส่วนตัว</span>
+            </button>
+            <button onclick="showPage(3)" class="nav-item w-full flex items-center gap-3 p-3 rounded-lg hover:bg-white/10" data-page="3">
+                <i data-lucide="graduation-cap" size="18"></i> <span>ประวัติการศึกษา</span>
+            </button>
+            <button onclick="showPage(4)" class="nav-item w-full flex items-center gap-3 p-3 rounded-lg hover:bg-white/10" data-page="4">
+                <i data-lucide="award" size="18"></i> <span>เกียรติบัตร 1</span>
+            </button>
+            <button onclick="showPage(5)" class="nav-item w-full flex items-center gap-3 p-3 rounded-lg hover:bg-white/10" data-page="5">
+                <i data-lucide="award" size="18"></i> <span>เกียรติบัตร 2</span>
+            </button>
+            <button onclick="showPage(6)" class="nav-item w-full flex items-center gap-3 p-3 rounded-lg hover:bg-white/10" data-page="6">
+                <i data-lucide="heart" size="18"></i> <span>กิจกรรมจิตอาสา</span>
+            </button>
+            <button onclick="showPage(7)" class="nav-item w-full flex items-center gap-3 p-3 rounded-lg hover:bg-white/10" data-page="7">
+                <i data-lucide="microscope" size="18"></i> <span>ทักษะวิชาการ</span>
+            </button>
+            <button onclick="showPage(8)" class="nav-item w-full flex items-center gap-3 p-3 rounded-lg hover:bg-white/10" data-page="8">
+                <i data-lucide="users" size="18"></i> <span>ภาวะผู้นำ</span>
+            </button>
+            <button onclick="showPage(9)" class="nav-item w-full flex items-center gap-3 p-3 rounded-lg hover:bg-white/10" data-page="9">
+                <i data-lucide="zap" size="18"></i> <span>การสะท้อนคิด</span>
+            </button>
+            <button onclick="showPage(10)" class="nav-item w-full flex items-center gap-3 p-3 rounded-lg hover:bg-white/10" data-page="10">
+                <i data-lucide="target" size="18"></i> <span>บทสรุป </span>
+            </button>
+        </nav>
+
+        <div class="mt-8 pt-6 border-t border-white/20">
+            <button onclick="window.print()" class="w-full bg-yellow-500 text-[#003399] py-3 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-yellow-400 transition shadow-lg">
+                <i data-lucide="printer" size="18"></i> พิมพ์แฟ้มสะสมผลงาน
+            </button>
+        </div>
+    </aside>
+
+    <main class="flex-grow p-4 lg:p-8" id="portfolio-pages">
+        
+        <div id="page-1" class="a4-container">
+            <div class="header-bar-blue"></div>
+            <div class="header-bar-gold"></div>
+            <header class="flex justify-between items-start mt-8">
+                <div>
+                    <h2 class="text-6xl font-black text-[#003399] leading-tight">PORTFOLIO</h2>
+                    <p class="text-yellow-600 font-bold tracking-[0.3em] text-sm uppercase">Faculty of Medicine, Mahidol University</p>
+                </div>
+                <div class="w-16 h-16 bg-[#003399] rounded-2xl flex items-center justify-center text-white text-3xl font-bold shadow-lg">I</div>
+            </header>
+
+            <div class="flex-grow flex flex-col items-center justify-center py-12">
+                <div class="w-full max-w-sm aspect-[3/4] bg-slate-100 rounded-[2rem] overflow-hidden shadow-2xl border-[15px] border-white relative z-10">
+                    <div class="flex items-center justify-center h-full text-slate-300">
+                        <i data-lucide="camera" size="64"></i>
+                    </div>
+                    <div class="absolute -bottom-8 -right-8 bg-[#003399] text-white p-8 rounded-[2.5rem] shadow-2xl max-w-[320px]">
+                        <h3 class="text-2xl font-bold">นางสาวอินทุอาภา สุริโย</h3>
+                        <p class="text-xs opacity-80 mt-2 italic leading-relaxed">"ก้าวแรกสู่อุดมการณ์แห่งการเป็นแพทย์ผู้มีหัวใจแห่งความเป็นมนุษย์"</p>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="mt-auto space-y-4">
+                <div class="bg-slate-50 p-8 rounded-3xl border-l-[12px] border-[#003399]">
+                    <h4 class="text-3xl font-bold text-slate-800">โรงเรียนนารีนุกูล</h4>
+                    <p class="text-yellow-600 font-bold uppercase mt-1">Science-Mathematics Program</p>
+                </div>
+                <div class="bg-yellow-50 p-6 rounded-3xl border border-yellow-100 text-center">
+                    <p class="text-sm font-black text-yellow-800 italic">"ขอให้ถือประโยชน์ส่วนตัวเป็นที่สอง ประโยชน์ของเพื่อนมนุษย์เป็นที่หนึ่ง"</p>
+                </div>
+            </footer>
+        </div>
+
+        <div id="page-2" class="a4-container hidden">
+            <div class="header-bar-blue"></div>
+            <header class="flex justify-between mb-12 mt-4">
+                <div>
+                    <h2 class="text-4xl font-bold text-[#003399]">ประวัติส่วนตัว</h2>
+                    <p class="text-yellow-600 font-bold text-sm tracking-widest uppercase">Personal Profile</p>
+                </div>
+                <div class="w-12 h-12 bg-[#003399] rounded-xl flex items-center justify-center text-white font-bold">N</div>
+            </header>
+
+            <div class="grid grid-cols-12 gap-10">
+                <div class="col-span-7 space-y-8">
+                    <div class="space-y-4 bg-slate-50 p-6 rounded-3xl border-l-8 border-[#003399]">
+                        <div class="flex justify-between border-b border-slate-200 pb-2"><span class="text-slate-400 font-bold">ชื่อ-สกุล</span><span class="font-bold">นางสาวอินทุอาภา สุริโย</span></div>
+                        <div class="flex justify-between border-b border-slate-200 pb-2"><span class="text-slate-400 font-bold">ชื่อเล่น</span><span class="font-bold">อิน (In)</span></div>
+                        <div class="flex justify-between border-b border-slate-200 pb-2"><span class="text-slate-400 font-bold">วันเกิด</span><span class="font-bold">09 ตุลาคม 2552</span></div>
+                        <div class="flex justify-between border-b border-slate-200 pb-2"><span class="text-slate-400 font-bold">อีเมล</span><span class="font-bold text-sm">intuarpa092552@gmail.com</span></div>
+                        <div class="flex justify-between pb-2"><span class="text-slate-400 font-bold">โทรศัพท์</span><span class="font-bold">086-340-2816</span></div>
+                    </div>
+                    <div class="p-8 bg-[#003399] text-white rounded-[2rem] relative">
+                        <i data-lucide="quote" class="absolute top-4 right-4 opacity-20" size="40"></i>
+                        <p class="text-sm leading-relaxed text-justify">
+                            "ข้าพเจ้าเชื่อมั่นว่า 'หัวใจของความเป็นมนุษย์คือการดูแลกัน' การเติบโตในรั้วเหลือง-น้ำเงิน (นารีนุกูล) ได้หล่อหลอมให้ข้าพเจ้าเป็นคนที่มีระเบียบวินัยและใฝ่หาความรู้ พร้อมที่จะอุทิศตนเพื่อการเป็นแพทย์ที่เข้าใจและเข้าถึงผู้ป่วยในอนาคต"
+                        </p>
+                    </div>
+                </div>
+                <div class="col-span-5">
+                    <div class="aspect-[3/4] bg-slate-100 rounded-[2.5rem] border-8 border-white shadow-xl flex items-center justify-center text-slate-300">
+                        <i data-lucide="user" size="64"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-3" class="a4-container hidden">
+            <div class="header-bar-blue"></div>
+            <header class="mb-12 mt-4">
+                <h2 class="text-4xl font-bold text-[#003399]">ประวัติการศึกษา</h2>
+                <p class="text-yellow-600 font-bold text-sm tracking-widest uppercase">Educational Background</p>
+            </header>
+
+            <div class="space-y-8 relative">
+                <div class="absolute left-8 top-0 bottom-0 w-1 bg-slate-100"></div>
+
+                <div class="flex items-center gap-10 relative">
+                    <div class="w-16 h-16 bg-white rounded-2xl shadow-lg border-4 border-yellow-400 z-10 flex items-center justify-center">
+                        <i data-lucide="school" class="text-[#003399]"></i>
+                    </div>
+                    <div class="flex-grow p-8 bg-slate-50 rounded-3xl border-l-8 border-[#003399]">
+                        <h4 class="text-xl font-bold text-slate-800 uppercase">Primary School</h4>
+                        <p class="text-lg text-[#003399] font-bold">โรงเรียนอนุบาลอุบลราชธานี</p>
+                        <p class="text-sm text-slate-500">ชั้นประถมศึกษาปีที่ 1 - 6  เกรดเฉลี่ย 4.00</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-10 relative">
+                    <div class="w-16 h-16 bg-[#003399] rounded-2xl shadow-lg border-4 border-yellow-400 z-10 flex items-center justify-center">
+                        <i data-lucide="graduation-cap" class="text-white"></i>
+                    </div>
+                    <div class="flex-grow p-8 bg-[#003399] text-white rounded-3xl border-l-8 border-yellow-400 shadow-xl">
+                        <h4 class="text-xl font-bold uppercase opacity-60">Secondary School</h4>
+                        <p class="text-lg font-bold">โรงเรียนนารีนุกูล</p>
+                        <p class="text-sm opacity-70">ชั้นมัธยมศึกษาปีที่ 1 - 6  เกรดเฉลี่ย 3.96</p>
+                </div>
+            </div>
+
+            <div class="mt-12 p-10 bg-yellow-50 rounded-[3rem] border-2 border-dashed border-yellow-200 text-center">
+                <p class="text-slate-600 italic">"เส้นทางการเรียนรู้ที่หล่อหลอมระเบียบวินัย ความมุ่งมั่น และทักษะวิชาการ"</p>
+            </div>
+        </div>
+
+        <div id="page-other" class="hidden">
+             </div>
+
+    </main>
+
+    <script>
+        // เริ่มต้น Lucide Icons
+        lucide.createIcons();
+
+        // ฟังก์ชันสลับหน้า
+        function showPage(pageNumber) {
+            // ซ่อนทุกหน้าก่อน
+            const pages = document.querySelectorAll('.a4-container');
+            pages.forEach(p => p.classList.add('hidden'));
+
+            // แสดงหน้าเป้าหมาย
+            const target = document.getElementById('page-' + pageNumber);
+            if (target) {
+                target.classList.remove('hidden');
+            } else {
+                // ถ้ายังไม่ได้สร้างหน้าไว้ (เช่นหน้า 4-10) ให้แสดงหน้าแจ้งเตือนง่ายๆ
+                alert("ส่วนนี้รอการอัปโหลดรูปเกียรติบัตรและกิจกรรมเพิ่มเติมของคุณอินทุอาภา...");
+                document.getElementById('page-1').classList.remove('hidden');
+            }
+
+            // เปลี่ยนสีปุ่มเมนู
+            const buttons = document.querySelectorAll('.nav-item');
+            buttons.forEach(btn => {
+                btn.classList.remove('active-nav');
+                if(btn.getAttribute('data-page') == pageNumber) {
+                    btn.classList.add('active-nav');
+                }
+            });
+
+            // เลื่อนหน้าจอกลับไปด้านบน
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
